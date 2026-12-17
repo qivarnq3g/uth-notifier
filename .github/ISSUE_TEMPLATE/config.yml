@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/qivarnq3g/uth-notifier/blob/main/SECURITY.md
+    about: Do not report security vulnerabilities in a public issue. Follow the private reporting process in SECURITY.md.
+  - name: Suggest a Facebook page or send bot feedback
+    url: https://t.me/uth_notifier_bot
+    about: Use /suggest <url> to suggest a public Facebook page or /feedback to message the admin directly in Telegram.
+  - name: Community support group
+    url: https://t.me/uth_notifier_group
+    about: Ask usage questions and follow bot announcements in the Telegram support group.

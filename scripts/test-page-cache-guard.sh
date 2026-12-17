@@ -3,7 +3,20 @@ set -euo pipefail
 
 repository_root=$(cd "$(dirname "$0")/.." && pwd)
 guard="$repository_root/deploy/page-cache-guard.sh"
-work=$(mktemp -d "${TMPDIR:-/tmp}/page-cache-guard-test.XXXXXX")
+pick_work_root() {
+  local candidate fstype
+  for candidate in "${TMPDIR:-}" "${RUNNER_TEMP:-}" /var/tmp /tmp; do
+    if [ -n "$candidate" ] && [ -d "$candidate" ] && [ -w "$candidate" ]; then
+      fstype=$(stat -f -c %T "$candidate" 2>/dev/null || true)
+      if [ "$fstype" != "tmpfs" ]; then
+        printf '%s\n' "$candidate"
+        return 0
+      fi
+    fi
+  done
+  printf '%s\n' "${TMPDIR:-/tmp}"
+}
+work=$(mktemp -d "$(pick_work_root)/page-cache-guard-test.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
 real_dd=$(command -v dd)
@@ -137,6 +150,9 @@ check "missing target exits nonzero" 1 "$missing_status"
 real_output=$(PAGE_CACHE_GUARD_STATE_DIRECTORY="$work/real-state" bash "$guard" "$work/files/browser" 2>&1) && real_status=0 || real_status=$?
 check "real direct read path exits zero" 0 "$real_status"
 check "real direct read path pins the file" 1 "$(printf '%s' "$real_output" | grep -o '"pinned":[0-9]*' | cut -d: -f2)"
+if [ "$real_status" -ne 0 ]; then
+  printf 'real direct read output (%s, fs=%s):\n%s\n' "$work" "$(stat -f -c %T "$work" 2>/dev/null || printf 'unknown')" "$real_output"
+fi
 
 if [ "$failures" -ne 0 ]; then
   printf '%s failure(s)\n' "$failures"

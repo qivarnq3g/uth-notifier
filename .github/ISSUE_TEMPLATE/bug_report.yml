@@ -1,0 +1,88 @@
+name: Bug report
+description: Report a bug in the bot, crawler, classifier, edge worker, deployment, or accessibility.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Reports in Vietnamese or English are both welcome.
+        Do not report security vulnerabilities here; follow [SECURITY.md](https://github.com/qivarnq3g/uth-notifier/blob/main/SECURITY.md) instead.
+        Use synthetic data only and redact tokens, `.env` values, chat IDs, and payment payloads.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which part of UTH Notifier is affected?
+      options:
+        - Telegram bot
+        - Facebook crawler / browser agent
+        - UTH Portal notices
+        - Classifier / Gemini review
+        - Cloudflare edge worker
+        - Deployment / ops
+        - Accessibility
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug or barrier clearly.
+      placeholder: Describe what went wrong and when it occurred.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what you expected to happen instead.
+      placeholder: Describe the expected outcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the bot commands, CLI commands, or inputs needed to reproduce the issue with synthetic data.
+      placeholder: |
+        1. Run or send ...
+        2. Observe ...
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment or version
+      description: Commit SHA, OS, runtime mode (systemd, Docker Compose, local), Telegram client, or assistive technology if relevant.
+      placeholder: "Example: main (commit abc1234), Debian 12 systemd / Telegram Android"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or output
+      description: Paste redacted log lines or error messages. Remove all secrets, credentials, and personal data.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: This is not a security vulnerability (security reports follow SECURITY.md).
+          required: true
+        - label: I removed secrets, tokens, `.env` values, personal data, and raw payment or Telegram payloads.
+          required: true
+        - label: I agree to follow this project's Code of Conduct.
+          required: true

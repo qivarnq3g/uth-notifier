@@ -1,0 +1,63 @@
+name: Feature request
+description: Propose a new feature or improvement for UTH Notifier.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals in Vietnamese or English are both welcome.
+        To suggest a public Facebook page for the live bot, use `/suggest <url>` directly in [@uth_notifier_bot](https://t.me/uth_notifier_bot).
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the project does this proposal relate to?
+      options:
+        - Telegram bot UX
+        - Facebook crawler / browser agent
+        - UTH Portal notices
+        - Classifier / Gemini review
+        - Cloudflare edge worker
+        - Deployment / ops
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: Describe the problem you are trying to solve or the user need behind this request.
+      placeholder: What limitation or gap does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, command, or design change you have in mind.
+      placeholder: How should it work?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Mention any workarounds or alternative designs you considered.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Scope and community checks
+      options:
+        - label: This proposal fits project boundaries (public notices only, zero mandatory paid services, no Python runtime).
+          required: true
+        - label: I agree to follow this project's Code of Conduct.
+          required: true
